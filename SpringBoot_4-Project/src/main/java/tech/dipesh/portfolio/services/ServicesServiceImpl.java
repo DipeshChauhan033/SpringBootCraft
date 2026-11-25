@@ -1,12 +1,19 @@
 package tech.dipesh.portfolio.services;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import jakarta.transaction.Transactional;
 import tech.dipesh.portfolio.dto.ServiceDto;
 import tech.dipesh.portfolio.entities.ServiceEntity;
 import tech.dipesh.portfolio.repositories.ServiceRepository;
@@ -21,12 +28,21 @@ public class ServicesServiceImpl implements ServicesService{
 	private ModelMapper modelMapper;
 	
 	@Override
-	public ServiceEntity saveService(ServiceDto serviceDto, String filename) {
-		ServiceEntity serviceEntity = modelMapper.map(serviceDto, ServiceEntity.class);
-		serviceEntity.setFilename(filename);
-		serviceEntity.setDatetime(LocalDateTime.now().toString());
+	@Transactional(rollbackOn = Exception.class)
+	public ServiceEntity saveService(String realPath,MultipartFile multipartFile,ServiceDto serviceDto) throws Exception {
 		
-		return serviceRepository.save(serviceEntity);
+		ServiceEntity serviceEntity = modelMapper.map(serviceDto, ServiceEntity.class);
+		String fileName = UUID.randomUUID().toString()+ LocalDateTime.now().toString().replace(":", "-") + serviceDto.getServiceFile().getOriginalFilename();
+		serviceEntity.setFilename(fileName);
+		serviceEntity.setDatetime(LocalDateTime.now().toString());
+		ServiceEntity saveEntity = serviceRepository.save(serviceEntity);
+		
+		Path path = Paths.get(realPath+"xyzz", fileName);
+		File file = path.toFile();
+		
+		multipartFile.transferTo(file);
+		
+		return saveEntity;
 	}
 
 	@Override
@@ -34,5 +50,7 @@ public class ServicesServiceImpl implements ServicesService{
 		// TODO Auto-generated method stub
 		return serviceRepository.findAll();
 	}
+
+	
 
 }

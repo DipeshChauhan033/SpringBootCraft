@@ -85,14 +85,17 @@ public class AdminController {
 		}
 		
 		String realPath = request.getServletContext().getRealPath("img/services/");
-		String originalFileName = UUID.randomUUID().toString()+ LocalDateTime.now().toString().replace(":", "-") + serviceDto.getServiceFile().getOriginalFilename();
 		
-		Path path = Paths.get(realPath, originalFileName);
-		File file = path.toFile();
+		///-----------Shifting in ServiceServiceImpl
+//		String originalFileName = UUID.randomUUID().toString()+ LocalDateTime.now().toString().replace(":", "-") + serviceDto.getServiceFile().getOriginalFilename();
+//		
+//		Path path = Paths.get(realPath, originalFileName);
+//		File file = path.toFile();
+//		
+//		multipartFile.transferTo(file); 
 		
-		multipartFile.transferTo(file);
 		
-		servicesService.saveService(serviceDto, originalFileName);
+		servicesService.saveService(realPath,multipartFile,serviceDto);
 		redirectAttributes.addFlashAttribute("result", "Service added successfully");
 		
 		return "redirect:addService";

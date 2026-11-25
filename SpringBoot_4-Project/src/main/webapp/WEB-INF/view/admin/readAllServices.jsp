@@ -25,7 +25,9 @@
 <body>
 
 	<div class="row feature_inner">
-
+		<a href="${pageContext.request.contextPath}/client/home">Client Home</a><br><br>
+		<a href="${pageContext.request.contextPath}/admin/home">Admin Home</a><br><br>
+		
 		<c:forEach var="service" items="${listOfServices }">
 		                <div class="col-lg-4 col-md-8">
 		                    <div class="feature_item">
