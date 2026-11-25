@@ -1,0 +1,168 @@
+:root {
+    --ink: #1f2933;
+    --muted: #5f6c7b;
+    --line: #e1e6ec;
+    --surface: #ffffff;
+    --page: #f4f6f9;
+    --brand: #1d4ed8;
+    --brand-dark: #1e3a8a;
+    --danger: #b42318;
+    --danger-bg: #fef3f2;
+}
+
+body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+}
+
+.page-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+}
+
+/* Top navigation links */
+.top-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.top-nav a {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 1px solid var(--brand);
+    border-radius: 6px;
+    color: var(--brand);
+    background: var(--surface);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .15s, color .15s;
+}
+
+.top-nav a:hover,
+.top-nav a:focus-visible {
+    background: var(--brand);
+    color: #fff;
+    outline: none;
+}
+
+/* Delete message */
+.page-wrap h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--brand-dark);
+    margin: 0 0 24px;
+}
+
+.page-wrap h3:empty {
+    display: none;
+}
+
+/* Services grid */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 28px;
+    margin: 0;
+}
+
+.service-col {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 0;
+    width: auto;
+    max-width: none;
+    flex: none;
+}
+
+.service-col .feature_item {
+    flex: 1;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    text-align: left;
+}
+
+.service-col .feature_item img {
+    display: block;
+    width: 100%;
+    height: 210px !important;
+    object-fit: cover;
+    background: var(--line);
+}
+
+.service-col .feature_item h4 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 20px 20px 8px;
+    color: var(--ink);
+}
+
+.service-col .feature_item p {
+    margin: 0 20px 20px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: .95rem;
+    max-width: 62ch;
+}
+
+/* Update / Delete actions */
+.service-actions {
+    display: flex;
+    gap: 10px;
+    padding: 16px 20px;
+    border-top: 1px solid var(--line);
+}
+
+.service-actions a {
+    flex: 1;
+    text-align: center;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: .95rem;
+    text-decoration: none;
+    transition: background .15s, color .15s;
+}
+
+.service-actions a.btn-update {
+    background: var(--brand);
+    border: 1px solid var(--brand);
+    color: #fff;
+}
+
+.service-actions a.btn-update:hover,
+.service-actions a.btn-update:focus-visible {
+    background: var(--brand-dark);
+    border-color: var(--brand-dark);
+    outline: none;
+}
+
+.service-actions a.btn-delete {
+    background: var(--danger-bg);
+    border: 1px solid var(--danger);
+    color: var(--danger);
+}
+
+.service-actions a.btn-delete:hover,
+.service-actions a.btn-delete:focus-visible {
+    background: var(--danger);
+    color: #fff;
+    outline: none;
+}
+
+@media (max-width: 575px) {
+    .page-wrap { padding: 20px 14px 48px; }
+    .top-nav a { flex: 1; text-align: center; }
+}

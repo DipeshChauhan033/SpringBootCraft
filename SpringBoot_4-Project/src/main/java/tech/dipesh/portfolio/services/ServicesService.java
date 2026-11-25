@@ -11,4 +11,6 @@ public interface ServicesService {
 	ServiceEntity saveService(String realPAth, MultipartFile multipartFile,ServiceDto serviceDto) throws Exception;
 	
 	List<ServiceEntity> readServices();
+	
+	void deleteService(int id,String filename, String realPath);
 }

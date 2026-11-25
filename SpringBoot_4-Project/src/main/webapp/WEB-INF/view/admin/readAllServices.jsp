@@ -1,11 +1,9 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8" isELIgnored="false" %>
-    
+
 <%@taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
+<html lang="en">
 <head>
     <!-- Required meta tags -->
     <meta charset="utf-8">
@@ -20,27 +18,36 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/magnific-popup.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/vendors/nice-select/css/nice-select.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
-</head>
+
+    <!-- Admin services page CSS -->
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin-services.css">
 </head>
 <body>
 
-	<div class="row feature_inner">
-		<a href="${pageContext.request.contextPath}/client/home">Client Home</a><br><br>
-		<a href="${pageContext.request.contextPath}/admin/home">Admin Home</a><br><br>
-		
-		<c:forEach var="service" items="${listOfServices }">
-		                <div class="col-lg-4 col-md-8">
-		                    <div class="feature_item">
-		                        <img style="width: 100%; height:auto" src="${pageContext.request.contextPath}/img/services/${service.filename}" alt="WordPress Development">
-		                        <h4>${service.title}</h4>
-		                        <p>${service.description}</p>
-		                    </div>
-		                    <a href="#">Update</a>
-		               		 <a href="#">Delete</a>
-		                </div>
-		                
-		                
-		</c:forEach>
+	<div class="page-wrap">
+
+		<div class="top-nav">
+			<a href="${pageContext.request.contextPath}/client/home">Client Home</a>
+			<a href="${pageContext.request.contextPath}/admin/home">Admin Home</a>
+		</div>
+
+		<h3>${serviceDeleteMsg}</h3>
+
+		<div class="services-grid feature_inner">
+			<c:forEach var="service" items="${listOfServices }">
+				<div class="service-col">
+					<div class="feature_item">
+						<img src="${pageContext.request.contextPath}/img/services/${service.filename}" alt="WordPress Development">
+						<h4>${service.title}</h4>
+						<p>${service.description}</p>
+					</div>
+					<div class="service-actions">
+						<a class="btn-update" href="#">Update</a>
+						<a class="btn-delete" href="${pageContext.request.contextPath}/admin/deleteService?id=${service.id}&filename=${service.filename}">Delete</a>
+					</div>
+				</div>
+			</c:forEach>
+		</div>
 
 	</div>
 </body>

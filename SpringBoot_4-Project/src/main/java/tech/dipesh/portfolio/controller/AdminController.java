@@ -106,4 +106,16 @@ public class AdminController {
 		model.addAttribute("listOfServices",servicesService.readServices());
 		return "admin/readAllServices";
 	}
+	
+	@GetMapping("/deleteService")
+	public String deleteService(@RequestParam int id,@RequestParam String filename, RedirectAttributes redirectAttributes,HttpServletRequest request) {
+		
+		String realPath = request.getServletContext().getRealPath("img/services/");
+
+		servicesService.deleteService(id,filename,realPath);
+		redirectAttributes.addFlashAttribute("serviceDeleteMsg","Service Deleted Successfully");
+		
+		return "redirect:readAllServices";
+		
+	}
 }

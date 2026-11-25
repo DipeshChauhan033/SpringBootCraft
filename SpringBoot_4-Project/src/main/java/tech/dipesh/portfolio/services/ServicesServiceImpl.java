@@ -37,7 +37,7 @@ public class ServicesServiceImpl implements ServicesService{
 		serviceEntity.setDatetime(LocalDateTime.now().toString());
 		ServiceEntity saveEntity = serviceRepository.save(serviceEntity);
 		
-		Path path = Paths.get(realPath+"xyzz", fileName);
+		Path path = Paths.get(realPath, fileName);
 		File file = path.toFile();
 		
 		multipartFile.transferTo(file);
@@ -49,6 +49,17 @@ public class ServicesServiceImpl implements ServicesService{
 	public List<ServiceEntity> readServices() {
 		// TODO Auto-generated method stub
 		return serviceRepository.findAll();
+	}
+
+	@Override
+	@Transactional(rollbackOn = Exception.class)
+	public void deleteService(int id, String filename, String realPath) {
+		// TODO Auto-generated method stub
+		serviceRepository.deleteById(id);
+		
+		File file = new File(realPath+File.separator+filename);
+		file.delete();
+		
 	}
 
 	
