@@ -1,6 +1,7 @@
 package tech.dipesh.portfolio.services;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.web.multipart.MultipartFile;
 
@@ -13,4 +14,8 @@ public interface ServicesService {
 	List<ServiceEntity> readServices();
 	
 	void deleteService(int id,String filename, String realPath);
+	
+	Optional<ServiceEntity> readService(int id);
+	
+	ServiceEntity updateService(String realPAth, MultipartFile multipartFile,ServiceDto serviceDto, int id,String oldFileName) throws Exception;
 }

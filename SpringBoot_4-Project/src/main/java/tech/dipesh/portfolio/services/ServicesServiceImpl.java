@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import org.modelmapper.ModelMapper;
@@ -59,6 +60,54 @@ public class ServicesServiceImpl implements ServicesService{
 		
 		File file = new File(realPath+File.separator+filename);
 		file.delete();
+		
+	}
+
+	@Override
+	public Optional<ServiceEntity> readService(int id) {
+		
+		return serviceRepository.findById(id);
+	}
+
+	@Override
+	@Transactional(rollbackOn = Exception.class)
+	public ServiceEntity updateService(String realPath, MultipartFile multipartFile, ServiceDto serviceDto, int id,
+			String oldFileName) throws Exception {
+		
+		if(multipartFile!=null && !multipartFile.isEmpty()) {
+			//New File
+			ServiceEntity serviceEntity = modelMapper.map(serviceDto, ServiceEntity.class);
+			serviceEntity.setId(id);
+			String fileName = UUID.randomUUID().toString()+ LocalDateTime.now().toString().replace(":", "-") + serviceDto.getServiceFile().getOriginalFilename();
+			serviceEntity.setFilename(fileName);
+			serviceEntity.setDatetime(LocalDateTime.now().toString());
+			ServiceEntity saveEntity = serviceRepository.save(serviceEntity);
+			
+			
+			//OLD File Delete
+			
+			File deleteFile = new File(realPath+File.separator+oldFileName);
+			deleteFile.delete();
+			
+			//NEW File Uploaded
+			Path path = Paths.get(realPath, fileName);
+			File file = path.toFile();
+			
+			multipartFile.transferTo(file);
+			return saveEntity;
+			
+			
+		}
+		else {
+			//Old File
+			ServiceEntity serviceEntity = modelMapper.map(serviceDto, ServiceEntity.class);
+			serviceEntity.setId(id);
+			serviceEntity.setFilename(oldFileName);
+			serviceEntity.setDatetime(LocalDateTime.now().toString());
+			ServiceEntity saveEntity = serviceRepository.save(serviceEntity);
+			
+			return saveEntity;
+		}
 		
 	}
 

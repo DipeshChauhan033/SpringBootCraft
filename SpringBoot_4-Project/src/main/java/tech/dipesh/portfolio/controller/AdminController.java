@@ -118,4 +118,25 @@ public class AdminController {
 		return "redirect:readAllServices";
 		
 	}
+	
+	@GetMapping("/updateService")
+	public String updateServiceView(@RequestParam int id, Model model) {
+		
+		Optional<ServiceEntity> service = servicesService.readService(id);
+		ServiceEntity serviceEntity = service.get();
+		
+		model.addAttribute("serviceData",serviceEntity);
+		
+		return "admin/updateService";
+	}
+	
+	@PostMapping("/updateService")
+	public String updateServiceView(@RequestParam int id,@RequestParam String oldFilename,@ModelAttribute @Valid ServiceDto serviceDto, HttpServletRequest request, RedirectAttributes redirectAttributes) throws Exception {
+		
+		String realPath = request.getServletContext().getRealPath("img/services/");	
+		MultipartFile serviceFile = serviceDto.getServiceFile();
+		
+		servicesService.updateService(realPath, serviceFile, serviceDto, id, oldFilename);
+		return "redirect:readAllServices";
+	}
 }

@@ -42,7 +42,7 @@
 						<p>${service.description}</p>
 					</div>
 					<div class="service-actions">
-						<a class="btn-update" href="#">Update</a>
+						<a class="btn-update" href="${pageContext.request.contextPath}/admin/updateService?id=${service.id}">Update</a>
 						<a class="btn-delete" href="${pageContext.request.contextPath}/admin/deleteService?id=${service.id}&filename=${service.filename}">Delete</a>
 					</div>
 				</div>
