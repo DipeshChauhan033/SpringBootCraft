@@ -167,20 +167,23 @@
 				</div>
 				
 
-            </div>
+            </div><br><br><br><br>
 
-            <div id="mapBox"
-                 class="mapBox"
-                 data-lat="40.701083"
-                 data-lon="-74.1522848"
-                 data-zoom="13"
-                 data-info="PO Box CT16122 Collins Street West, Victoria 8007, Australia."
-                 data-mlat="40.701083"
-                 data-mlon="-74.1522848">
-            </div>
-
+             <!-- ===== PASTE NEW MAP HERE ===== -->
+		    <div id="mapBox"
+		         class="mapBox"
+		         style="width:100%; height:450px; margin:40px 0 0 0; padding:0; line-height:0; overflow:hidden;">
+		        <iframe
+		            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3670.0537409607596!2d72.56368557638801!3d23.095128479123385!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e83086ace52b7%3A0x69af4d105301fc69!2sASHRAYA-10%20APARTMENT%2C%20Kali%2C%20Ahmedabad%2C%20Gujarat%20382470!5e0!3m2!1sen!2sin!4v1795886809061!5m2!1sen!2sin"
+		            style="width:100%; height:100%; border:0; display:block;"
+		            allowfullscreen=""
+		            loading="lazy"
+		            referrerpolicy="strict-origin-when-cross-origin">
+		        </iframe>
+		    </div>
+		    <!-- ===== END MAP ===== -->
         </div>
-    </section>
+    </section><br><br><br><br>
     <!--================ Contact Area =================-->
 
     <!--================ Start Footer Area =================-->
@@ -200,28 +203,6 @@
     <script src="${pageContext.request.contextPath}/js/jquery.ajaxchimp.min.js"></script>
     <script src="${pageContext.request.contextPath}/js/mail-script.js"></script>
 
-   <!-- Google Maps JS -->
-
-<script src="${pageContext.request.contextPath}/js/map.js"></script>
-
-<script src="${pageContext.request.contextPath}/js/gmaps.min.js"></script>
-
-<script>
-    const googleMapsScript = document.createElement("script");
-
-    googleMapsScript.src =
-        "https://maps.googleapis.com/maps/api/js?key=" +
-        encodeURIComponent(GOOGLE_MAPS_API_KEY);
-
-    googleMapsScript.async = true;
-
-    googleMapsScript.onload = function () {
-        // Google Maps API is loaded here.
-        // Initialize your existing map here if required.
-    };
-
-    document.head.appendChild(googleMapsScript);
-</script>
 
 <script src="${pageContext.request.contextPath}/js/theme.js"></script>
    

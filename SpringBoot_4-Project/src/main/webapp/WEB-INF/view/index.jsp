@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8" isELIgnored="false" %>
+<%@taglib prefix="c" uri="jakarta.tags.core" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -40,7 +41,7 @@
 
                             <div class="d-flex align-items-center">
                                 <a class="primary_btn"
-                                   href="${pageContext.request.contextPath}/contact.html">
+                                   href="${pageContext.request.contextPath}/client/contact">
                                     <span>Hire Me</span>
                                 </a>
 
@@ -84,7 +85,7 @@
                             Is give may shall likeness made yielding spirit a itself together.
                         </p>
 
-                        <a class="primary_btn" href="#">
+                        <a class="primary_btn" href="${pageContext.request.contextPath}/client/downloadResume">
                             <span>Download CV</span>
                         </a>
                     </div>
@@ -148,10 +149,19 @@
                     </div>
                 </div>
             </div>
-
+			
             <div class="row feature_inner">
-
-                <div class="col-lg-3 col-md-6">
+				
+				<c:forEach var="service"  items="${listOfServices }" begin="0" end="3">
+					<div class="col-lg-3 col-md-6">
+						<div class="feature_item">
+		                        <img style="width: 100%; height:auto" src="${pageContext.request.contextPath}/img/services/${service.filename}" alt="WordPress Development">
+		                        <h4>${service.title }</h4>
+		                        <p>${service.description }</p>
+		                </div>
+	                 </div>
+				</c:forEach>
+                <%-- <div class="col-lg-3 col-md-6">
                     <div class="feature_item">
                         <img src="${pageContext.request.contextPath}/img/services/s1.png" alt="">
                         <h4>WP Developing</h4>
@@ -181,7 +191,7 @@
                         <h4>SEO Optimize</h4>
                         <p>Search engine optimization services.</p>
                     </div>
-                </div>
+                </div>   --%>
 
             </div>
         </div>

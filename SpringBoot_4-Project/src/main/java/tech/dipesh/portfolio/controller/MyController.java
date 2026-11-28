@@ -39,7 +39,8 @@ public class MyController {
 	private ServicesService servicesService;
 	
 	@GetMapping("/home")
-	public String home() {
+	public String home(Model model) {
+		model.addAttribute("listOfServices",servicesService.readServices());
 		return "index";
 	}
 	
