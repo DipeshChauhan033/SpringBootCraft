@@ -44,7 +44,7 @@
                                     <span>Hire Me</span>
                                 </a>
 
-                                <a class="primary_btn tr-bg" href="#">
+                                <a class="primary_btn tr-bg" href="${pageContext.request.contextPath}/client/downloadResume">
                                     <span>Get CV</span>
                                 </a>
                             </div>

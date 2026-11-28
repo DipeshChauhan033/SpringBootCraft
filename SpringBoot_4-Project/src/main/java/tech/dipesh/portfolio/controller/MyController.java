@@ -1,6 +1,10 @@
 package tech.dipesh.portfolio.controller;
 
+import java.io.IOException;
 import java.lang.ProcessBuilder.Redirect;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
 
 import org.jspecify.annotations.Nullable;
@@ -15,7 +19,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-
+import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import tech.dipesh.portfolio.dto.ContactDTO;
 import tech.dipesh.portfolio.services.ContactService;
@@ -84,5 +90,20 @@ public class MyController {
 		return "redirect:contact";
 	}
 	
+	@GetMapping("/downloadResume")
+	public void downloadResume(HttpServletRequest request, HttpServletResponse response) throws Exception {
+		
+		String realPath = request.getServletContext().getRealPath("resume/");
+		Path path = Paths.get(realPath, "myResume.pdf");
+		
+		response.setContentType("application/pdf");
+		response.setHeader("Content-Disposition", "attachment; filename=Dipesh.pdf");
+		
+		ServletOutputStream outputStream = response.getOutputStream();
+		
+		Files.copy(path, outputStream);
+		
+		outputStream.flush();
+	}
 	
 }
