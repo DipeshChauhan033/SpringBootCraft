@@ -8,6 +8,7 @@ import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.util.*;
 
+import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -80,7 +81,7 @@ public class AdminController {
 		MultipartFile multipartFile = serviceDto.getServiceFile();
 		long size = multipartFile.getSize();
 		if(size>(1*1024*1024)) {
-			model.addAttribute("fileError", "File size must not axceed 1MB");
+			model.addAttribute("fileError", "File size must not exceed 1MB");
 			return "admin/addService";
 		}
 		
@@ -138,5 +139,46 @@ public class AdminController {
 		
 		servicesService.updateService(realPath, serviceFile, serviceDto, id, oldFilename);
 		return "redirect:readAllServices";
+	}
+	
+	@GetMapping("/uploadResume")
+	public String uploadResume() {
+		return "admin/uploadResume";
+	}
+	
+	@PostMapping("/uploadResume")
+	public String uploadResume(@RequestParam MultipartFile resume,RedirectAttributes redirectAttributes, HttpServletRequest httpServletRequest) throws Exception{
+		
+		if(resume==null || resume.isEmpty()) {
+			redirectAttributes.addFlashAttribute("resumeError","Please choose Resume");
+			return "redirect:uploadResume";
+		}
+		
+		String contentType = resume.getContentType(); //Return : application/pdf
+		if(!contentType.contains("pdf")) {
+			redirectAttributes.addFlashAttribute("resumeError","Resume should be in PDF format");
+			return "redirect:uploadResume";
+		}
+		
+		long size = resume.getSize();
+		if(size>(2*1024*1024)) {
+			redirectAttributes.addFlashAttribute("result", "File size must not exceed 2MB");
+			return "redirect:uploadResume"; 
+		}
+		
+		
+		String realPath = httpServletRequest.getServletContext().getRealPath("resume/");
+		Path path = Paths.get(realPath, "myResume.pdf");
+		
+		File file = path.toFile();
+		
+		if(file.exists()) {
+			file.delete();
+		}
+		resume.transferTo(file); 
+		
+		redirectAttributes.addFlashAttribute("result", "Resume uploaded successfully...	");
+		return "redirect:uploadResume";
+	
 	}
 }

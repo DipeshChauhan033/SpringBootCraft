@@ -8,8 +8,8 @@
 <title>Insert title here</title>
 </head>
 <body>
-	<a href="${pageContext.request.contextPath}/client/home">Client Home</a><br><br>
 	<a href="${pageContext.request.contextPath}/admin/home">Admin Home</a><br><br>
+	<a href="${pageContext.request.contextPath}/client/home">Client Home</a><br><br>
 	
 	<h1>Add Service</h1>
 	${result}

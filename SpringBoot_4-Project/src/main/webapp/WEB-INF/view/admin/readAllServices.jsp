@@ -27,8 +27,8 @@
 	<div class="page-wrap">
 
 		<div class="top-nav">
-			<a href="${pageContext.request.contextPath}/client/home">Client Home</a>
-			<a href="${pageContext.request.contextPath}/admin/home">Admin Home</a>
+			<a href="${pageContext.request.contextPath}/admin/home">Admin Home</a><br><br>
+			<a href="${pageContext.request.contextPath}/client/home">Client Home</a><br><br>	
 		</div>
 
 		<h3>${serviceDeleteMsg}</h3>
